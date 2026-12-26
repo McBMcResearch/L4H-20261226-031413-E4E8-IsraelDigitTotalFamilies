@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "222bcb290ee8a554c85b255f3e0a7520ff61e71b96c5aab1c178d666354f0ee8",
-      "source": {
-        "revision": "8bd1599415d048ea848b9c60722b3492153711aa",
-        "path": "README.md",
-        "sha256": "95f609a25c00f319db6ad4e6f119922b2d2d5fd2aeeb62151e9659f2f8943aab",
-        "authors": [
-          "Robert Israel"
-        ],
-        "locator": "Debapriyay Mukhopadhyay, OEIS A316312, revision forty two, lines five through ten, both inclusions in Robert Israel’s comment.",
-        "prior_credit": "Robert Israel recorded both families in Debapriyay Mukhopadhyay’s entry."
-      },
       "reading": {
         "en": {
           "statement": "Let $m\\ge0$ be an integer. The number $d\\,10^m$ divides the total decimal digit sum of all smaller positive integers whenever $m$ is even and $d\\in\\{1,3,5,7,9\\}$, or $m$ is odd and $d\\in\\{2,4,6,8\\}$.",
@@ -35,7 +23,43 @@
           "title": "只有一位非零数码的整数与此前数位和的整除性",
           "value": "两条包含关系把末尾零的个数的奇偶性与首位数码联系起来，原文只给出了充分条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "A zero exponent is included. The leading digit is positive. Both exponent parities are covered with their exact finite lists.",
+        "correspondence": {
+          "conclusion": "Every number in the two listed families belongs to the sequence.",
+          "correspondence": "The implication takes the union of the two conditions and tests membership of the resulting integer, with no restriction on the size of the exponent.",
+          "definitions": "For a positive integer take all nonnegative integers strictly below it and sum their decimal digits. The extra zero contributes the empty sum. Require the positive integer to divide the resulting sum.",
+          "hypotheses": "For $k\\ge 1$ an integer, let $s(j)$ be the sum of the ordinary decimal digits of $j$ and put $T(k)=\\sum_{j=1}^{k-1}s(j)$, with $T(1)=0$. Call $k$ a member if $k\\mid T(k)$.",
+          "reviewer": "site-review-dmU6Z_84YSOEHHnkuv31ULWvvIciA54A0ylEQeb7OdA",
+          "scope": "A zero exponent is included. The leading digit is positive. Both exponent parities are covered with their exact finite lists.",
+          "source_statement": "Let $m\\ge0$ be an integer. The number $d\\,10^m$ divides the total decimal digit sum of all smaller positive integers whenever $m$ is even and $d\\in\\{1,3,5,7,9\\}$, or $m$ is odd and $d\\in\\{2,4,6,8\\}$."
+        },
+        "dependencies": "Decimal digits, sums of finite lists, parity, natural powers and divisibility.",
+        "domains": "For a positive integer take all nonnegative integers strictly below it and sum their decimal digits. The extra zero contributes the empty sum. Require the positive integer to divide the resulting sum.",
+        "evidence": {
+          "audit_sha256": "ff1074bf6efbb0ccd2b3df7d377cee61a45af030ca59265b1e98ee1f0821b525",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ad25816f4b92ba9a79ec71d63c2441b12733e8b94b29573f0e1ebeeb4cf6792d"
+        },
+        "nonvacuity": "The source gives twelve as an example with total forty eight and sixteen as a nonmember. One and twenty instantiate the two parity cases.",
+        "preparer": "site-publication-8bd1599415d048ea848b9c60722b3492153711aa",
+        "reviewer": "site-review-dmU6Z_84YSOEHHnkuv31ULWvvIciA54A0ylEQeb7OdA",
+        "source_sha256": "95f609a25c00f319db6ad4e6f119922b2d2d5fd2aeeb62151e9659f2f8943aab",
+        "target_digest": "222bcb290ee8a554c85b255f3e0a7520ff61e71b96c5aab1c178d666354f0ee8"
+      },
+      "source": {
+        "authors": [
+          "Robert Israel"
+        ],
+        "locator": "Debapriyay Mukhopadhyay, OEIS A316312, revision forty two, lines five through ten, both inclusions in Robert Israel’s comment.",
+        "path": "README.md",
+        "prior_credit": "Robert Israel recorded both families in Debapriyay Mukhopadhyay’s entry.",
+        "revision": "8bd1599415d048ea848b9c60722b3492153711aa",
+        "sha256": "95f609a25c00f319db6ad4e6f119922b2d2d5fd2aeeb62151e9659f2f8943aab"
+      },
+      "state": "ready",
+      "target_digest": "222bcb290ee8a554c85b255f3e0a7520ff61e71b96c5aab1c178d666354f0ee8"
     }
   }
 }
