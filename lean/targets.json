@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-031413-E4E8-IsraelDigitTotalFamilies",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "222bcb290ee8a554c85b255f3e0a7520ff61e71b96c5aab1c178d666354f0ee8",
+      "source": {
+        "revision": "8bd1599415d048ea848b9c60722b3492153711aa",
+        "path": "README.md",
+        "sha256": "95f609a25c00f319db6ad4e6f119922b2d2d5fd2aeeb62151e9659f2f8943aab",
+        "authors": [
+          "Robert Israel"
+        ],
+        "locator": "Debapriyay Mukhopadhyay, OEIS A316312, revision forty two, lines five through ten, both inclusions in Robert Israel’s comment.",
+        "prior_credit": "Robert Israel recorded both families in Debapriyay Mukhopadhyay’s entry."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $m\\ge0$ be an integer. The number $d\\,10^m$ divides the total decimal digit sum of all smaller positive integers whenever $m$ is even and $d\\in\\{1,3,5,7,9\\}$, or $m$ is odd and $d\\in\\{2,4,6,8\\}$.",
+          "title": "Divisibility of the total digit sum below a number with one nonzero digit",
+          "value": "The two inclusions connect the parity of the number of trailing zeros with the leading digit. They make no claim of necessity."
+        },
+        "zh": {
+          "statement": "设 $m$ 是非负整数。若 $m$ 为偶数且 $d\\in\\{1,3,5,7,9\\}$，或 $m$ 为奇数且 $d\\in\\{2,4,6,8\\}$，则 $d\\,10^m$ 能整除所有比它小的正整数的十进制数位和之和。",
+          "title": "只有一位非零数码的整数与此前数位和的整除性",
+          "value": "两条包含关系把末尾零的个数的奇偶性与首位数码联系起来，原文只给出了充分条件。"
+        }
+      }
+    }
+  }
 }
