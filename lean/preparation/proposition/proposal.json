@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "sum of the digits",
+      "id": "digits",
+      "lean_fragment": "(Nat.digits 10 j).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1, 2, 3, ... up to (k - 1)",
+      "id": "range",
+      "lean_fragment": "((List.range k).map (fun j => (Nat.digits 10 j).sum)).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is divisible by k",
+      "id": "divides",
+      "lean_fragment": "1 ≤ k ∧ k ∣ precedingDigitTotal k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If m is even",
+      "id": "even",
+      "lean_fragment": "m % 2 = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "10^m, 3 * 10^m, 5 * 10^m, 7 * 10^m and 9 * 10^m",
+      "id": "odddigits",
+      "lean_fragment": "d ∈ ([1,3,5,7,9] : List ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If m is odd",
+      "id": "odd",
+      "lean_fragment": "m % 2 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2 * 10^m, 4 * 10^m, 6 * 10^m, and 8 * 10^m",
+      "id": "evendigits",
+      "lean_fragment": "d ∈ ([2,4,6,8] : List ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "are included",
+      "id": "included",
+      "lean_fragment": "dividesDigitTotal (d * 10 ^ m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-8bd1599415d048ea848b9c60722b3492153711aa",
+  "reading": {
+    "en": {
+      "contribution": "The two inclusions connect the parity of the number of trailing zeros with the leading digit. They make no claim of necessity.",
+      "credit": "Robert Israel recorded both families in Debapriyay Mukhopadhyay’s entry.",
+      "motivation": "In the first two groups the possible leading digits change from odd digits to even digits when a zero is appended.",
+      "statement": "Let $m\\ge0$ be an integer. The number $d\\,10^m$ divides the total decimal digit sum of all smaller positive integers whenever $m$ is even and $d\\in\\{1,3,5,7,9\\}$, or $m$ is odd and $d\\in\\{2,4,6,8\\}$.",
+      "title": "Divisibility of the total digit sum below a number with one nonzero digit"
+    },
+    "zh": {
+      "contribution": "两条包含关系把末尾零的个数的奇偶性与首位数码联系起来，原文只给出了充分条件。",
+      "credit": "Robert Israel 在 Debapriyay Mukhopadhyay 的条目中给出了这两个数族。",
+      "motivation": "在最初两组数中，末尾添上一个零后，列出的首位数码从奇数换成了偶数。",
+      "statement": "设 $m$ 是非负整数。若 $m$ 为偶数且 $d\\in\\{1,3,5,7,9\\}$，或 $m$ 为奇数且 $d\\in\\{2,4,6,8\\}$，则 $d\\,10^m$ 能整除所有比它小的正整数的十进制数位和之和。",
+      "title": "只有一位非零数码的整数与此前数位和的整除性"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-031413-E4E8-IsraelDigitTotalFamilies",
+  "review_scope": {
+    "boundary_cases": "A zero exponent is included. The leading digit is positive. Both exponent parities are covered with their exact finite lists.",
+    "correspondence": {
+      "conclusion": "Every number in the two listed families belongs to the sequence.",
+      "correspondence": "The implication takes the union of the two conditions and tests membership of the resulting integer, with no restriction on the size of the exponent.",
+      "definitions": "For a positive integer take all nonnegative integers strictly below it and sum their decimal digits. The extra zero contributes the empty sum. Require the positive integer to divide the resulting sum.",
+      "hypotheses": "For $k\\ge 1$ an integer, let $s(j)$ be the sum of the ordinary decimal digits of $j$ and put $T(k)=\\sum_{j=1}^{k-1}s(j)$, with $T(1)=0$. Call $k$ a member if $k\\mid T(k)$.",
+      "reviewer": "site-review-dmU6Z_84YSOEHHnkuv31ULWvvIciA54A0ylEQeb7OdA",
+      "scope": "A zero exponent is included. The leading digit is positive. Both exponent parities are covered with their exact finite lists.",
+      "source_statement": "Let $m\\ge0$ be an integer. The number $d\\,10^m$ divides the total decimal digit sum of all smaller positive integers whenever $m$ is even and $d\\in\\{1,3,5,7,9\\}$, or $m$ is odd and $d\\in\\{2,4,6,8\\}$."
+    },
+    "dependencies": "Decimal digits, sums of finite lists, parity, natural powers and divisibility.",
+    "domains": "For a positive integer take all nonnegative integers strictly below it and sum their decimal digits. The extra zero contributes the empty sum. Require the positive integer to divide the resulting sum.",
+    "nonvacuity": "The source gives twelve as an example with total forty eight and sixteen as a nonmember. One and twenty instantiate the two parity cases.",
+    "preparer": "site-publication-8bd1599415d048ea848b9c60722b3492153711aa",
+    "reviewer": "site-review-dmU6Z_84YSOEHHnkuv31ULWvvIciA54A0ylEQeb7OdA",
+    "source_sha256": "95f609a25c00f319db6ad4e6f119922b2d2d5fd2aeeb62151e9659f2f8943aab",
+    "target_digest": "222bcb290ee8a554c85b255f3e0a7520ff61e71b96c5aab1c178d666354f0ee8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert Israel"
+    ],
+    "locator": "Debapriyay Mukhopadhyay, OEIS A316312, revision forty two, lines five through ten, both inclusions in Robert Israel’s comment.",
+    "path": "README.md",
+    "prior_credit": "Robert Israel recorded both families in Debapriyay Mukhopadhyay’s entry.",
+    "revision": "8bd1599415d048ea848b9c60722b3492153711aa",
+    "sha256": "95f609a25c00f319db6ad4e6f119922b2d2d5fd2aeeb62151e9659f2f8943aab"
+  },
+  "source_digest": "95f609a25c00f319db6ad4e6f119922b2d2d5fd2aeeb62151e9659f2f8943aab",
+  "sources": {
+    "README.md": {
+      "sha256": "95f609a25c00f319db6ad4e6f119922b2d2d5fd2aeeb62151e9659f2f8943aab"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Defs\n\ndef precedingDigitTotal (k : ℕ) : ℕ :=\n  ((List.range k).map (fun j => (Nat.digits 10 j).sum)).sum\n\ndef dividesDigitTotal (k : ℕ) : Prop :=\n  1 ≤ k ∧ k ∣ precedingDigitTotal k\n\ndef wishpool_target_prop : Prop :=\n  ∀ m d : ℕ, ((m % 2 = 0 ∧ d ∈ ([1,3,5,7,9] : List ℕ)) ∨\n    (m % 2 = 1 ∧ d ∈ ([2,4,6,8] : List ℕ))) →\n    dividesDigitTotal (d * 10 ^ m)\n",
+    "state": "preparing",
+    "target_digest": "222bcb290ee8a554c85b255f3e0a7520ff61e71b96c5aab1c178d666354f0ee8"
+  },
+  "target_id": "proposition"
+}
